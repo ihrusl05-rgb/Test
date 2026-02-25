@@ -1,0 +1,107 @@
+﻿{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+      <link rel="stylesheet"
+        href="{% static 'partners/css/coreui.min.css' %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Партнеры{% endblock %}</title>
+
+    <style>
+    body {
+    background-image: url("{% static 'partners/image/login.jpg' %}");
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    min-height: 100vh !important;
+    padding: 20px !important;
+    margin: 0 ;
+    }
+
+
+    body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+  </style>
+
+    {# сюда можно подключать общие стили #}
+
+    {% block extra_css %}{% endblock %}
+</head>
+<script src="{% static 'partners/js/bootstrap.bundle.min.js' %}"></script>
+<body>
+    <div class="page-container">
+
+    {# шапка сайта (если понадобится) #}
+    {% block header %}
+    {% endblock %}
+
+    {# основной контент страницы #}
+        {% block content %}
+        {% endblock %}
+
+    {# футер сайта (если понадобится) #}
+<footer class="footer" style="
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(135deg, #2b2b2b 0%, #2465a7 100%);
+    color: #a0a0a0;
+    padding: 20px;
+    z-index: 1000;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+">
+    <div style="
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        font-size: 14px;
+    ">
+
+        <div style="flex: 1;">
+            <strong style="color: #4ecdc4;">Партнёры</strong>
+        </div>
+
+        <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+            <a href="{% url "users:registration"%}" style="color: #a0a0a0; text-decoration: none;">Регистрация</a>
+            <a href="{% url "admin:index" %}" style="color: #a0a0a0; text-decoration: none;">Админ панель</a>
+            <a {% url 'users:about' %} style="color: #a0a0a0; text-decoration: none;">О компании</a>
+        </div>
+
+        <div style="display: flex; gap: 16px;">
+            <a href="#" style="
+                width: 36px; height: 36px;
+                background: rgba(78, 205, 196, 0.2);
+                border-radius: 8px;
+                display: flex; align-items: center;
+                justify-content: center;
+                text-decoration: none; font-size: 18px;
+            ">📱</a>
+            <a href="#" style="
+                width: 36px; height: 36px;
+                background: rgba(78, 205, 196, 0.2);
+                border-radius: 8px;
+                display: flex; align-items: center;
+                justify-content: center;
+                text-decoration: none; font-size: 18px;
+            ">👥</a>
+        </div>
+    </div>
+</footer>
+    </div>
+    {% block extra_js %}{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+{% comment %} <script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.4.3/dist/js/coreui.min.js" integrity="sha384-eaf/aooEyB34Dibp3gcjhvn4i9UJdaoubxPpJFDc9BJc7ElrpST+3oP84x76fUpf" crossorigin="anonymous"></script> {% endcomment %}
+</body>
+</html>

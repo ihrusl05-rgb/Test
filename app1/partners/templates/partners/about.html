@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+    <h1 style="font-size: 48px; font-weight: 700; color: #f3f4f5;">
+        {{ content }}
+    </h1>
+    <p style="font-size: 18px; color: #f6f8fb; max-width: 600px; text-align: center; margin-top: 20px;">
+        {{ text_on_page }}
+    </p>
+</div>
+{% endblock %}
